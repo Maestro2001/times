@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html> <head th:fragment="head(title)" xmlns:th="http://www.thymeleaf.org">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">Futebol Manager</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"/>
+</head>
+
+<body>
+
+<div th:fragment="layout(content)" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" class="container">
+
+    <header class="bg-primary text-white p-2 mb-3">
+        <h1>⚽ Gerenciamento de Elencos</h1>
+    </header>
+
+    <nav class="navbar navbar-expand-lg bg-body-secondary mb-3">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" th:href="@{/}">Início</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/times}">Times</a></li>
+            <li class="nav-item"><a class="nav-link" th:href="@{/jogadores}">Jogadores</a></li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto">
+            <li sec:authorize="isAuthenticated()" class="nav-item d-flex align-items-center">
+                <span class="me-2" sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn btn-warning btn-sm">Sair</button>
+                </form>
+            </li>
+            <li sec:authorize="!isAuthenticated()" class="nav-item">
+                <a class="btn btn-primary btn-sm" th:href="@{/login}">Entrar</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main th:replace="${content}"></main>
+
+    <footer class="bg-dark text-center text-white p-3 mt-4">
+        <small>Aplicação desenvolvida com Spring - Tema Futebol.</small>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

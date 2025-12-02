@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-br"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:replace="~{_layouts/base :: head(~{::title})}">
+    <title th:fragment="title">Início - Futebol Manager</title>
+</head>
+<body>
+<main th:replace="~{_layouts/base :: layout(~{::content})}">
+    <div th:fragment="content">
+
+        <div class="row">
+
+            <div class="col-lg-8 mb-4">
+                <div class="p-5 bg-light rounded-3 shadow-sm">
+                    <div class="container-fluid py-5">
+                        <h1 class="display-5 fw-bold text-success">⚽ Bem-vindo(a) ao Gerenciamento de Elencos!</h1>
+                        <p class="col-md-10 fs-5 text-secondary">
+                            ideal para gerenciar Times e Jogadores com controle total de acesso.
+                        </p>
+                        <hr class="my-4">
+                        <p sec:authorize="hasRole('ADMIN')">
+                            <a th:href="@{/times/create}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus"></i> Iniciar Cadastro de Time
+                            </a>
+                        </p>
+                        <p sec:authorize="!isAuthenticated()">
+                            <a th:href="@{/login}" class="btn btn-secondary btn-lg">
+                                Faça Login para Acessar o Sistema
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div sec:authorize="isAuthenticated()" class="card text-white bg-dark mb-3 shadow-lg">
+                    <div class="card-header">
+                        <i class="fas fa-user-shield"></i> Status da Sessão
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-info" sec:authentication="name"></h5> <p class="card-text">
+
+                        <p th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}" class="text-success">
+                            Você tem permissão total.
+                        </p>
+                        <p th:unless="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}" class="text-info">
+                            Você tem permissão de visualização.
+                        </p>
+                    </div>
+                </div>
+
+                <div sec:authorize="!isAuthenticated()" class="alert alert-info shadow-sm">
+                    Faça o login para ver seu status e acessar funcionalidades.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

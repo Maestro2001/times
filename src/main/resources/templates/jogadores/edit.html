@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layouts/base :: head(~{::title})}">
+    <title th:fragment="title">Editar Jogador</title>
+</head>
+<body>
+<main th:replace="~{_layouts/base :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div style="min-height: 600px" class="p-3">
+            <h2 class="display-6">Editar Jogador: <span th:text="${jogadorDTO.nome}">Nome do Jogador</span></h2>
+            <hr>
+
+
+
+            <form th:action="@{/jogadores/{id}(id=*{id})}" th:object="${jogadorDTO}" method="post" class="row g-3">
+                <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger" role="alert">
+                    Corrija os erros abaixo para continuar.
+                </div>
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="col-md-6">
+                    <label for="nome" class="form-label">Nome do Jogador</label>
+                    <input type="text" class="form-control" id="nome" th:field="*{nome}" required>
+                    <span th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="posicao" class="form-label">Posição</label>
+                    <input type="text" class="form-control" id="posicao" th:field="*{posicao}" required>
+                    <span th:if="${#fields.hasErrors('posicao')}" th:errors="*{posicao}" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="numeroCamisa" class="form-label">Número da Camisa</label>
+                    <input type="number" class="form-control" id="numeroCamisa" th:field="*{numeroCamisa}" required>
+                    <span th:if="${#fields.hasErrors('numeroCamisa')}" th:errors="*{numeroCamisa}" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="timeId" class="form-label">Time (Associação 1:N)</label>
+                    <select class="form-select" id="timeId" th:field="*{timeId}" required>
+                        <option value="" disabled>Selecione um Time...</option>
+                        <option th:each="time : ${times}"
+                                th:value="${time.id}"
+                                th:text="${time.nome}">
+                            Time Exemplo
+                        </option>
+                    </select>
+                    <span th:if="${#fields.hasErrors('timeId')}" th:errors="*{timeId}" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit">Atualizar Jogador</button>
+                    <a th:href="@{/jogadores}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

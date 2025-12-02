@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layouts/base :: head(~{::title})}">
+    <title th:fragment="title">Cadastro de Time</title>
+</head>
+<body>
+<main th:replace="~{_layouts/base :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div style="min-height: 600px" class="p-3">
+            <h2 class="display-6">Cadastrar Novo Time</h2>
+            <hr>
+
+
+
+            <form th:action="@{/times}" th:object="${timeDTO}" method="post" class="row g-3">
+
+                <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger" role="alert">
+                    Corrija os erros abaixo para continuar.
+                </div>
+                <input type="hidden" th:field="*{id}" th:if="*{id} != null"/>
+
+                <div class="col-md-6">
+                    <label for="nome" class="form-label">Nome do Clube</label>
+                    <input type="text" class="form-control" id="nome" th:field="*{nome}" required>
+                    <span th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="cidade" class="form-label">Cidade</label>
+                    <input type="text" class="form-control" id="cidade" th:field="*{cidade}" required>
+                    <span th:if="${#fields.hasErrors('cidade')}" th:errors="*{cidade}" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary" type="submit">Salvar</button>
+                    <a th:href="@{/times}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

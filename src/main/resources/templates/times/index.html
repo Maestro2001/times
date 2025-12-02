@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:replace="~{_layouts/base :: head(~{::title})}">
+    <title th:fragment="title">Listagem de Times</title>
+</head>
+<body>
+<main th:replace="~{_layouts/base :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div style="min-height: 600px" class="p-3">
+            <h1 class="text-primary">Clubes de Futebol</h1>
+            <hr>
+
+            <a th:href="@{/times/create}" class="btn btn-primary mb-3"
+               sec:authorize="hasRole('ADMIN')">
+                Adicionar Novo Time
+            </a>
+
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Cidade</th>
+                    <th sec:authorize="hasRole('ADMIN')">Operações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="time: ${times}">
+                    <td th:text="${time.id}"></td>
+                    <td th:text="${time.nome}"></td>
+                    <td th:text="${time.cidade}"></td>
+
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/times/{id}/edit(id=${time.id})}"
+                           class="btn btn-info btn-sm">
+                            Editar
+                        </a>
+
+                        <form th:action="@{/times/{id}(id=${time.id})}" method="post"
+                              class="delete-form d-inline-block">
+                            <input type="hidden" name="_method" value="delete"/>
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Excluir
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{_fragments/toast :: toast(${message})}"></div>
+    </div>
+</main>
+</body>
+</html>
